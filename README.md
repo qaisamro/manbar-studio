@@ -15,7 +15,7 @@ Markdown**, then tells you how readable the Arabic is and how strong
 your hook is, with every scoring rule shown. A small content-calendar
 planner keeps the streak going.
 
-[العربية](README.ar.md) · Zero dependencies · Node ≥ 18 · ESM + TypeScript declarations
+[العربية](README.ar.md) · [Live demo](https://qaisamro.github.io/manbar-studio/demo/) · Zero dependencies · Node ≥ 18 · ESM + TypeScript declarations
 
 ## Why
 
