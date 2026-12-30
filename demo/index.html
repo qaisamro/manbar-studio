@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منبر — Manbar Studio</title>
+<style>
+  :root{
+    --navy:#0b1f3a; --navy-2:#10294d; --teal:#14b8a6; --teal-soft:#5eead4;
+    --ink:#e8eef7; --muted:#9db2cc; --card:#12294b; --line:#1f3a63;
+    --warn:#fbbf24; --ok:#34d399; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,var(--navy),#071426 70%);color:var(--ink);min-height:100vh}
+  header{padding:2rem 1.25rem 1rem;text-align:center}
+  header .brand{font-size:2.4rem;font-weight:800;letter-spacing:.5px}
+  header .brand span{color:var(--teal)}
+  header p{color:var(--muted);margin:.4rem auto 0;max-width:640px;line-height:1.9}
+  main{max-width:1180px;margin:0 auto;padding:1rem 1.25rem 3rem;display:grid;grid-template-columns:1fr 1.15fr;gap:1.25rem}
+  @media(max-width:900px){main{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+  .card h2{margin:.1rem 0 1rem;font-size:1.05rem;color:var(--teal-soft)}
+  label{display:block;font-size:.85rem;color:var(--muted);margin:.8rem 0 .3rem}
+  input,textarea{width:100%;background:var(--navy-2);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:.65rem .8rem;font:inherit;line-height:1.8}
+  input:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
+  textarea{min-height:150px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+  button{margin-top:1.1rem;width:100%;background:var(--teal);color:#04241f;border:0;border-radius:10px;padding:.8rem;font:inherit;font-weight:800;cursor:pointer}
+  button:hover{background:var(--teal-soft)}
+  .tabs{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:.9rem}
+  .tabs button{width:auto;margin:0;padding:.45rem .95rem;background:var(--navy-2);color:var(--muted);border:1px solid var(--line);font-weight:600}
+  .tabs button.active{background:var(--teal);color:#04241f;border-color:var(--teal)}
+  pre{white-space:pre-wrap;word-break:break-word;background:var(--navy-2);border:1px solid var(--line);border-radius:10px;padding:1rem;line-height:1.95;margin:0;min-height:280px;font-family:inherit}
+  .meta{display:flex;gap:1rem;flex-wrap:wrap;color:var(--muted);font-size:.85rem;margin-top:.8rem}
+  .meta b{color:var(--ink)}
+  .score{display:flex;align-items:center;gap:1rem;margin-top:1rem}
+  .ring{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.15rem;background:conic-gradient(var(--teal) calc(var(--p)*1%),var(--line) 0)}
+  .ring i{width:58px;height:58px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-style:normal}
+  .issues{margin:.6rem 0 0;padding-inline-start:1.1rem;color:var(--muted);line-height:1.9;font-size:.9rem}
+  .issues .warn{color:var(--warn)}
+  footer{text-align:center;color:var(--muted);padding:0 1rem 2rem;font-size:.85rem}
+  code{direction:ltr;unicode-bidi:embed;color:var(--teal-soft)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">منبر <span>Manbar Studio</span></div>
+  <p>اكتب منشورك التقني مرة واحدة، واحصل على نسخ جاهزة للينكدإن وX وإنستغرام وdev.to — مع فحص قراءة عربي وتقييم للخطاف الافتتاحي.</p>
+</header>
+
+<main>
+  <section class="card" aria-label="المنشور الأصلي">
+    <h2>١) المنشور الأصلي</h2>
+    <label for="title">العنوان</label>
+    <input id="title" value="3 أخطاء تبطئ تطبيق React عندك">
+    <label for="hook">الخطاف الافتتاحي</label>
+    <input id="hook" value="تطبيقك بطيء؟ غالباً السبب واحد من 3 أخطاء بسيطة.">
+    <label for="body">النص (افصل الفقرات بسطر فارغ)</label>
+    <textarea id="body">أول خطأ هو إعادة التصيير بدون داعٍ. كل تغيير صغير في الحالة يعيد رسم الشجرة كاملة، والمستخدم يشعر بالبطء فوراً.
+
+الحل أن تقيس قبل أن تحسّن. افتح أدوات المتصفح، سجّل جلسة قصيرة، وانظر أين يضيع الوقت فعلاً بدل التخمين.
+
+الخطأ الثاني تحميل كل شيء دفعة واحدة. قسّم الحزمة وحمّل الصفحات عند الحاجة فقط، وستلاحظ فرقاً واضحاً في أول تحميل.</textarea>
+    <div class="row">
+      <div>
+        <label for="tags">الوسوم (بفاصلة)</label>
+        <input id="tags" value="react, web dev, برمجة, أداء, javascript">
+      </div>
+      <div>
+        <label for="url">الرابط</label>
+        <input id="url" dir="ltr" value="https://example.com/react-performance">
+      </div>
+    </div>
+    <button id="generate" type="button">ولّد النسخ لكل المنصات</button>
+
+    <div class="score">
+      <div class="ring" id="hookRing" style="--p:0"><i id="hookScore">–</i></div>
+      <div>
+        <b>تقييم الخطاف</b>
+        <div class="meta" id="hookMeta">اضغط «ولّد» لحساب التقييم بقواعد شفافة.</div>
+      </div>
+    </div>
+    <div class="score">
+      <div class="ring" id="readRing" style="--p:0"><i id="readScore">–</i></div>
+      <div>
+        <b>قابلية القراءة</b>
+        <div class="meta" id="readMeta">طول الجمل، عبارات ضعيفة، اتساق الأرقام.</div>
+      </div>
+    </div>
+    <ul class="issues" id="issues"></ul>
+  </section>
+
+  <section class="card" aria-label="النسخ الجاهزة">
+    <h2>٢) النسخ الجاهزة للنشر</h2>
+    <div class="tabs" role="tablist">
+      <button type="button" data-tab="linkedin" class="active">LinkedIn</button>
+      <button type="button" data-tab="x">X — سلسلة</button>
+      <button type="button" data-tab="instagram">Instagram</button>
+      <button type="button" data-tab="markdown">dev.to Markdown</button>
+    </div>
+    <pre id="output" dir="auto"></pre>
+    <div class="meta" id="outputMeta"></div>
+  </section>
+</main>
+
+<footer>عرض تجريبي ثابت يعمل بالكامل في المتصفح — المكتبة الكاملة على GitHub: <code>qaisamro/manbar-studio</code></footer>
+
+<script>
+"use strict";
+/* Simplified in-page copies of the library logic (the npm package is the
+   full implementation with tests). */
+const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+const count = (t) => [...segmenter.segment(t)].length;
+const URL_RE = /https?:\/\/[^\s<>()[\]{}"']+/giu;
+const countX = (t) => count(t.replace(URL_RE, "x".repeat(23)));
+const paragraphs = (b) => b.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+const sentences = (t) => (t.match(/[^.!؟?…\n]+(?:[.!؟?…]+|$)/gu) || [t]).map(s => s.trim()).filter(Boolean);
+
+function hashtag(tag){
+  const clean = tag.trim().replace(/^#+/, "");
+  if(!clean) return "";
+  if(/[\u0600-\u06FF]/.test(clean)) return "#" + clean.split(/[\s._-]+/).filter(Boolean).join("_");
+  return "#" + clean.split(/[\s._-]+/).filter(Boolean)
+    .map(p => p.charAt(0).toUpperCase() + p.slice(1)).join("");
+}
+const hashtags = (tags, n) => [...new Set(tags.map(hashtag).filter(Boolean))].slice(0, n);
+
+function linkedin(p){
+  const tags = hashtags(p.tags, 5);
+  const text = [p.hook, ...paragraphs(p.body), p.url, tags.join(" ")].filter(Boolean).join("\n\n");
+  return { text, meta: `${count(text)} / 3000 حرف` };
+}
+function thread(p){
+  const units = [p.hook, ...paragraphs(p.body).flatMap(sentences), p.url, hashtags(p.tags,3).join(" ")].filter(Boolean);
+  const groups = []; let cur = [];
+  for(const u of units){
+    if(cur.length && countX([...cur,u].join("\n\n")) + 8 > 280){ groups.push(cur); cur=[u]; }
+    else cur.push(u);
+  }
+  if(cur.length) groups.push(cur);
+  const posts = groups.map((g,i)=>`${g.join("\n\n")} (${i+1}/${groups.length})`);
+  return { text: posts.join("\n\n———\n\n"), meta: `${posts.length} منشورات، كل واحد ≤ 280 (الرابط = 23)` };
+}
+function instagram(p){
+  const tags = hashtags(p.tags, 15);
+  const text = [`📌 ${p.title}`, ...paragraphs(p.body), p.url, `.\n.\n.\n${tags.join(" ")}`].filter(Boolean).join("\n\n");
+  return { text, meta: `${count(text)} / 2200 حرف — ${tags.length} هاشتاغ` };
+}
+function markdown(p){
+  const fm = ["---", `title: "${p.title.replace(/"/g,'\\"')}"`, "published: false",
+    `tags: ${p.tags.slice(0,4).join(", ")}`,
+    p.url ? `canonical_url: "${p.url}"` : "", "---", ""].filter(Boolean).join("\n");
+  const text = fm + paragraphs(p.body).join("\n\n") + "\n";
+  return { text, meta: "Markdown مع front matter جاهز لـ dev.to" };
+}
+
+const WEAK = ["في الحقيقة","في الواقع","من المهم أن نلاحظ","جدير بالذكر","لا شك أن","بشكل عام","يتم استخدام"];
+function readability(p){
+  const text = p.title + "\n\n" + p.body;
+  const s = sentences(text), words = text.split(/\s+/).filter(Boolean);
+  const avg = s.length ? words.length / s.length : 0;
+  const long = s.filter(x => x.split(/\s+/).length > 25).length;
+  const weak = WEAK.filter(w => text.includes(w));
+  const mixed = /[0-9]/.test(text) && /[٠-٩]/.test(text);
+  let score = 100; const issues = [];
+  if(avg > 20){ score -= 15; issues.push(`متوسط الجملة ${avg.toFixed(1)} كلمة — الأفضل تحت 20.`); }
+  if(long){ score -= Math.min(20, long*5); issues.push(`${long} جملة أطول من 25 كلمة — قسّمها.`); }
+  if(weak.length){ score -= Math.min(15, weak.length*3); issues.push(`عبارات ضعيفة: ${weak.map(w=>"«"+w+"»").join("، ")}`); }
+  if(mixed){ score -= 10; issues.push("أرقام مختلطة (لاتينية وعربية) — وحّد النظام."); }
+  return { score: Math.max(0, score), issues,
+           meta: `${words.length} كلمة — ${s.length} جملة — متوسط ${avg.toFixed(1)} كلمة/جملة` };
+}
+function hookScore(hook){
+  const len = count(hook); let score = 0; const notes = [];
+  if(len >= 25 && len <= 100) score += 20; else notes.push("الطول المثالي 25–100 حرف.");
+  if(/[0-9٠-٩]/.test(hook)) score += 15; else notes.push("أضف رقماً محدداً.");
+  if(/[؟?]/.test(hook) || /لماذا|كيف|خطأ/.test(hook)) score += 15; else notes.push("افتح حلقة فضول: سؤال أو «لماذا/كيف».");
+  if(/(^|\s)(أنت|لك|your|you)(\s|$)/i.test(hook)) score += 10; else notes.push("خاطب القارئ مباشرة.");
+  if(hook.split(/\s+/).length >= 5) score += 15;
+  if(!/^(اليوم سأتحدث|في هذا المنشور)/.test(hook)) score += 15; else notes.push("احذف مقدمة الإعلان.");
+  if(!/[!؟?]{3,}/.test(hook)) score += 10;
+  return { score, notes };
+}
+
+let results = {};
+function generate(){
+  const p = {
+    title: document.getElementById("title").value.trim(),
+    hook: document.getElementById("hook").value.trim(),
+    body: document.getElementById("body").value.trim(),
+    tags: document.getElementById("tags").value.split(",").map(s=>s.trim()).filter(Boolean),
+    url: document.getElementById("url").value.trim(),
+  };
+  results = { linkedin: linkedin(p), x: thread(p), instagram: instagram(p), markdown: markdown(p) };
+  show(document.querySelector(".tabs button.active").dataset.tab);
+
+  const h = hookScore(p.hook || p.title);
+  document.getElementById("hookScore").textContent = h.score;
+  document.getElementById("hookRing").style.setProperty("--p", h.score);
+  document.getElementById("hookMeta").textContent = h.notes.length ? h.notes.join(" ") : "خطاف قوي — كل القواعد محققة.";
+
+  const r = readability(p);
+  document.getElementById("readScore").textContent = r.score;
+  document.getElementById("readRing").style.setProperty("--p", r.score);
+  document.getElementById("readMeta").textContent = r.meta;
+  document.getElementById("issues").innerHTML =
+    r.issues.length ? r.issues.map(i=>`<li class="warn">${i}</li>`).join("")
+                    : "<li>لا ملاحظات — نص واضح ومباشر.</li>";
+}
+function show(tab){
+  const r = results[tab]; if(!r) return;
+  document.getElementById("output").textContent = r.text;
+  document.getElementById("outputMeta").innerHTML = `<span><b>${r.meta}</b></span>`;
+}
+document.querySelectorAll(".tabs button").forEach(btn =>
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active"); show(btn.dataset.tab);
+  }));
+document.getElementById("generate").addEventListener("click", generate);
+generate();
+</script>
+</body>
+</html>
